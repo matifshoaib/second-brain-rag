@@ -25,7 +25,7 @@ launchctl kickstart -k gui/$(id -u)/com.secondbrain.drill
 ## How it decides what to ask
 
 - **Queue:** reviews that are due come first, then new notes up to the daily limit (default 25, change it in Progress). New notes are pulled from the least-covered vault first.
-- **Coverage:** 1,300+ drillable notes at 25/day is roughly two months to see everything once. Mastered = next review 21+ days out.
+- **Coverage:** 1,524 drillable notes at 25/day is roughly two months to see everything once. Mastered = next review 21+ days out.
 - **Question types rotate per note:** Explain → Apply → Compare → Spot the error, plus Elicit / Specify / Design / Regulatory when the note has a how-layer. The first question on any note is always Explain.
 - **Long notes** are split into ~5,500-character windows; each review of that note uses a different window.
 - **Skipped:** stubs under 600 characters and index / MOC / README / template notes.

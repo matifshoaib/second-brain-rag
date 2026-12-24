@@ -2,7 +2,7 @@
 
 # Second Brain RAG
 
-**A local-first retrieval-augmented generation system over a 1,507-note knowledge vault — plus a spaced-repetition Drill that checks me on every note.**
+**A local-first retrieval-augmented generation system over a 1,579-note knowledge vault, with a Project tab that raises and drafts the questions a project must answer, and a spaced-repetition Drill that checks me on every note.**
 
 Answers working questions from my own notes — not from training data — with every claim traceable to the note it came from.
 
@@ -11,27 +11,46 @@ Answers working questions from my own notes — not from training data — with 
 ![ChromaDB](https://img.shields.io/badge/ChromaDB-FF6B35)
 ![Ollama](https://img.shields.io/badge/Ollama-local--first-000000)
 ![Top-1](https://img.shields.io/badge/Top--1-76%25-2ea44f)
-![Chunks](https://img.shields.io/badge/chunks-45%2C532-5B21B6)
+![Chunks](https://img.shields.io/badge/chunks-46%2C913-5B21B6)
 
 </div>
 
 ---
 
+## Start here
+
+| | |
+|---|---|
+| **[Guide](docs/GUIDE.md)** | How to use all three tools, commands, and what to do when something looks wrong |
+| **[Presentation](docs/second-brain-overview.pptx)** | The same in 17 slides, with screenshots |
+| **[Project tab design](docs/PROJECT-MODE.md)** | How it selects, drafts and checks, and why |
+| **[Changelog](docs/CHANGELOG.md)** | What was built, and when |
+| **[Design book](SECOND-BRAIN-DESIGN-BOOK-v3.md)** | The full story of the first system |
+
+| Tool | Address | For |
+|---|---|---|
+| Ask | `localhost:8000` | Looking something up |
+| Project | `localhost:8000/project` | Preparing requirements and design |
+| Drill | `localhost:8010` | Learning and revising |
+
+---
+
 ## What it is
 
-An Obsidian vault of 1,507 interlinked notes — payments architecture, ISO 20022 and SWIFT,
+An Obsidian vault of 1,579 interlinked notes — payments architecture, ISO 20022 and SWIFT,
 financial-crime compliance (AML and sanctions), card security (PCI DSS), AI governance
 (ISO/IEC 42001, OWASP agentic risks), enterprise and data architecture, cloud and platform engineering —
 made queryable in natural language, with retrieval quality measured rather than assumed.
 
 | | |
 |---|---|
-| **Notes indexed** | 1,507 across 20 topic vaults |
-| **Chunks** | 45,532 — 44,025 content, 1,507 practitioner-layer |
-| **Link graph** | 8,481 wikilink edges, traversed at query time |
+| **Notes indexed** | 1,579 across 22 topic vaults |
+| **Chunks** | 46,913 — 45,334 content, 1,579 practitioner-layer |
+| **Link graph** | 8,750 wikilink edges, traversed at query time |
 | **Retrieval** | 76% Top-1 · 86% Top-K on a fixed 21-query evaluation set |
-| **Median chunk** | 183 tokens · 85% within the 80–1,000 target band |
+| **Median chunk** | 180 tokens · 84% within the 80–1,000 target band |
 | **Default generation** | Local. Nothing leaves the machine unless explicitly selected. |
+| **Project drafting** | 392-question catalogue; drafts cite their notes, and code flags numbers the notes do not support |
 | **Active recall** | Drill: every note enters spaced repetition, LLM-written questions, answers graded against the note's own key points |
 
 ---
@@ -74,6 +93,7 @@ Obsidian vault
       │
       ▼
  app.py             FastAPI service + static UI          (port 8000)
+   └─ project_mode.py   Project tab: catalogue, drafting, checks, export   (/project)
 
  chunks.jsonl ──►  quiz/quiz_app.py   Drill: spaced repetition over every note   (port 8010)
 ```
@@ -133,6 +153,27 @@ web-sourced rather than vault-sourced.
 
 ---
 
+## The Project tab — every question a project should answer
+
+Ask answers the question I thought of. The Project tab raises the ones I did not.
+
+I name a project and tick what applies. It selects the matching questions from a 392-question
+catalogue covering business context, requirements, architecture, data, security, resilience,
+payments, AI and more. It looks each one up in the notes, drafts an answer and a testable requirement
+with sources, and exports a Word document.
+
+| | |
+|---|---|
+| **Facts stay with people** | Goals, scope, stakeholders and cost are never answered from notes. They become meeting questions with the role to ask |
+| **Numbers are checked in code** | A figure that is not in the cited passages is flagged. So is one copied from a worked example |
+| **Disagreements are shown** | Different recovery times or retention periods across the notes are listed side by side, not silently resolved |
+| **Known errors are flagged** | Drafts that rely on a statement known to be wrong carry a warning |
+| **Resumable** | Runs in the background and survives stops, restarts and daily limits |
+
+Design, checks and limits: [docs/PROJECT-MODE.md](docs/PROJECT-MODE.md).
+
+---
+
 ## The Drill — active recall over every note
 
 Retrieval answers questions I already know to ask. The Drill asks the questions instead, so the
@@ -161,6 +202,7 @@ Top-1 (correct note ranked first) and Top-K (correct note anywhere in the return
 | **+ BM25 hybrid fusion** | **76%** | **86%** |
 | + BM25, vault grown to 1,443 notes | 76% | 86% |
 | + BM25, vault grown to 1,478 notes | 76% | 86% |
+| + BM25, vault grown to 1,579 notes | 76% | 86% |
 
 ```bash
 python3 eval_retrieval.py --md report.md
@@ -213,9 +255,10 @@ The change was confined to the nine-note pilot and **not rolled out** to the vau
 | Lexical | `rank_bm25` | Exact technical tokens that embeddings blur |
 | Reranker | `BAAI/bge-reranker-base` | Available; off by default after measuring worse than RRF |
 | Generation, default | Ollama `qwen3:8b` | Local and private by default |
-| Generation, optional | Gemini 3.5 Flash | Stronger synthesis, opt-in per query |
+| Generation, optional | Gemini 3.6 Flash | Stronger synthesis, opt-in per query or per project |
 | API | FastAPI + uvicorn | Minimal surface, fast startup |
 | Frontend | Static HTML | No build step, no framework churn |
+| Project store | SQLite | One local file for projects, drafts and answers |
 | Drill store | SQLite (WAL) | One local file for schedule, questions and review history |
 
 ---
@@ -270,7 +313,8 @@ python3 quiz/quiz_app.py            # Drill on :8010 (see quiz/README.md)
   credential patterns before exception text reaches the UI.
 - **Vault content is gitignored.** `chunks.jsonl`, `chroma/`, and the vault working copies
   never enter version control.
-- **Local by default.** Cloud generation is a deliberate per-query choice, never a fallback.
+- **Local by default.** Cloud generation is a deliberate choice per query or per project, never a fallback.
+- **Saved projects stay local.** `projects/` is gitignored, and my own answers are never sent to a model.
 - **Name redaction before indexing.** An optional, git-ignored `redact.py` rewrites every chunk
   before `chunks.jsonl` is written, so employer, program and system names never reach the index,
   answers or the Drill. The vault itself is untouched. `apply_redaction_to_index.py` pushes a
@@ -292,9 +336,14 @@ eval_retrieval.py    retrieval evaluation harness
 eval_sanctions.py    A/B harness for schema experiments
 patch_router.py      self-testing patch for the query router
 apply_redaction_to_index.py   push redacted text into the live index without re-embedding
-prune_index.py                remove vectors whose notes were renamed or deleted
+prune_index.py                remove vectors whose notes were renamed, deleted or edited
 embed_repair.py               embed only the chunks missing from the index
-ui/index.html        frontend
+ui/index.html        Ask page
+project_mode.py      Project tab: selection, note lookup, drafting, checks, export, API
+project_data/        question catalogue, additions and warnings, the two prompts
+ui/project.html      Project page
+tests/               tests for the Project tab (no model or notes needed)
+docs/                guide, Project tab design, changelog, presentation
 quiz/                Drill: engine.py (scheduler, generation, grading), quiz_app.py (API),
                      ui/drill.html, launchd template, README
 backend/config.py    configuration

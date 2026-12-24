@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project · Second Brain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfbfd;--panel:#fff;--ink:#16161a;--ink2:#3a3a44;--mut:#6c6c77;--line:#e4e4ec;--brand:#4a5ce0;--chip:#f0f0f5;
+--mine:#15803d;--drafted:#4a5ce0;--partial:#a16207;--open:#b91c1c;--facts:#7c3aed;--waiting:#6c6c77;--na:#6c6c77;--warnbg:#fff8e6;--warnln:#ecd9a0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.55 'Spline Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.top{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5}
+.orb{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,#5b6ef5,#9d7bf5);flex:none}
+.brand{font-weight:600}
+.sw{display:flex;background:var(--chip);border-radius:9px;padding:3px;margin-left:auto}
+.sw a{padding:5px 16px;border-radius:7px;font-size:14px;font-weight:500;color:var(--mut);text-decoration:none}
+.sw a[aria-current]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(20,20,40,.14)}
+main{max-width:900px;margin:0 auto;padding:28px 20px 90px}
+h1{font-size:25px;line-height:1.25;letter-spacing:-.02em;font-weight:600;text-wrap:balance}
+h2{font-size:17px;font-weight:600;margin:30px 0 10px}
+.mut{color:var(--mut)} .sm{font-size:13.5px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 15px;font-weight:500;cursor:pointer;text-decoration:none;color:var(--ink);display:inline-block}
+.btn:hover{border-color:#b9b9cc}.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}.btn.pri:hover{background:#3c4cc8}
+.btn.bad{color:var(--open)}.btn:disabled{opacity:.5;cursor:default}
+.link{background:none;border:0;color:var(--brand);cursor:pointer;padding:4px 0;font-weight:500}
+.card{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:12px;cursor:pointer}
+.card:hover{border-color:#b9b9cc}.card b{font-size:16px;font-weight:600}
+label.f{display:block;font-weight:500;margin:22px 0 6px}
+input[type=text],textarea,select{width:100%;border:1px solid #cfcfda;border-radius:9px;padding:10px 12px;background:#fff}
+select{width:auto;padding:8px 10px}
+textarea{resize:vertical;min-height:84px;line-height:1.5}
+.ticks{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2px 18px}
+.tick{display:flex;gap:10px;padding:8px 0;cursor:pointer;align-items:flex-start}
+.tick input{margin-top:4px;width:16px;height:16px;accent-color:var(--brand);flex:none}
+.tick .n{color:var(--mut);font-size:13px;margin-left:auto;font-variant-numeric:tabular-nums}
+.note{background:var(--warnbg);border:1px solid var(--warnln);border-radius:9px;padding:10px 13px;font-size:14px;margin-top:10px}
+.bar{display:flex;height:9px;border-radius:5px;overflow:hidden;background:var(--chip);margin:18px 0 10px}
+.bar i{display:block;transition:width .4s}
+.leg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}
+.leg button{background:none;border:0;cursor:pointer;padding:4px 0;display:flex;gap:7px;align-items:center;border-bottom:2px solid transparent}
+.leg button[aria-pressed=true]{border-color:var(--ink)}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.job{margin-top:14px;padding:10px 14px;border-radius:9px;background:var(--chip);font-size:14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.tools{display:grid;grid-template-columns:1fr auto;gap:10px;margin:22px 0 6px}
+details.area{border-top:1px solid var(--line)}
+details.area>summary{padding:14px 0;cursor:pointer;font-weight:600;font-size:16px;list-style:none;display:flex;gap:12px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+details.area>summary::before{content:"+";font:500 16px 'Spline Sans Mono',monospace;color:var(--mut);width:12px}
+details.area[open]>summary::before{content:"–"}
+details.area>summary .n{margin-left:auto;text-align:right;font-weight:400;font-size:13.5px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+details.q{background:var(--panel);border:1px solid var(--line);border-radius:11px;margin-bottom:8px}
+details.q>summary{list-style:none;cursor:pointer;padding:12px 15px;display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:start}
+.id{font:500 12.5px 'Spline Sans Mono',monospace;color:var(--mut);grid-column:1/-1;display:flex;justify-content:space-between;gap:10px}
+.st{font:500 13px 'Spline Sans',sans-serif;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.body{padding:2px 15px 15px}
+.body p{margin:0 0 10px;max-width:70ch}
+.req{background:#f3f5ff;border-radius:8px;padding:10px 13px;margin:0 0 10px;max-width:70ch}
+.k{font-weight:600;font-size:13.5px;display:block}
+details.src{margin:0 0 6px}details.src>summary{cursor:pointer;font-size:14px;color:var(--ink2)}
+details.src blockquote{white-space:pre-wrap;font-size:13.5px;color:var(--ink2);background:var(--bg);border-radius:8px;padding:10px 12px;margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-top:1px solid var(--line)}
+.err{color:var(--open)}
+@media(max-width:600px){details.area>summary{flex-wrap:wrap}details.area>summary .n{width:100%;margin-left:24px;text-align:left}.top{padding:10px 14px}.brand span{display:none}main{padding:20px 14px 80px}.sw a{padding:6px 13px}.tools{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="orb"></div><div class="brand"><span>Second Brain</span></div>
+<nav class="sw" aria-label="Mode"><a href="/">Ask</a><a href="/project" aria-current="page">Project</a></nav></header>
+<main id="m" aria-live="off"><p class="mut">Loading…</p></main>
+<script>
+const M=document.getElementById('m'),$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST={mine:'Your answer',drafted:'Drafted from notes',partial:'Partly drafted',facts:'Needs your facts',open:'Open',waiting:'Not run yet',na:'Not applicable'};
+const ORDER=['mine','drafted','partial','facts','open','waiting','na'];
+const DONE=new Set(['mine','drafted','partial','na']);
+let C=null,P=null,items=[],timer=0,filt='',find='',sect='',view=0;
+async function api(u,method='GET',body){
+  const r=await fetch(u,{method,cache:'no-store',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
+  if(!r.ok){let d='';try{d=(await r.json()).detail}catch(e){}throw new Error(typeof d==='string'&&d?d:'The app returned an error ('+r.status+')')}
+  return r.json()}
+const fail=e=>{let n=$('#err');if(!n){n=document.createElement('p');n.id='err';n.className='err';n.setAttribute('role','alert');M.prepend(n)}n.textContent=e.message==='Failed to fetch'?'Cannot reach the app. Check that it is running on your Mac.':e.message;scrollTo(0,0)};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const running=j=>j==='finding'||j==='drafting';
+
+async function route(){
+  clearInterval(timer);const v=++view,h=location.hash;
+  try{C=C||await api('/api/project/catalogue');if(v!==view)return;
+    let x;if(x=h.match(/^#\/p\/(\d+)$/))await openProject(+x[1],v);
+    else if(x=h.match(/^#\/edit\/(\d+)$/)){const d=await api('/api/project/'+x[1]);if(v===view)form(d.project)}
+    else if(h==='#/new')form();else await home(v)}
+  catch(e){if(v===view){M.innerHTML='<p><a class="btn" href="#/">All projects</a></p>';fail(e)}}
+}
+async function home(v){
+  const L=await api('/api/project/list');if(v!==view)return;
+  M.innerHTML=`<div class="row" style="justify-content:space-between"><h1>Projects</h1><a class="btn pri" href="#/new">New project</a></div>
+  <p class="mut" style="margin-top:8px;max-width:62ch">Name what you are working on. Every question that applies is looked up in your notes and drafted with its sources. What your notes cannot answer stays open.</p>`
+  +(L.length?L.map(p=>`<a class="card" style="text-decoration:none;color:inherit" href="#/p/${p.id}"><b>${esc(p.name)}</b><div class="mut sm">${p.tally.total} questions, ${p.tally.mine+p.tally.drafted+p.tally.partial} with an answer or draft${running(p.job)?', running now':''}</div></a>`).join('')
+  :`<div class="card" style="cursor:default"><b>No projects yet</b><div class="mut sm">For example: payment status database, partner API, fraud scoring model.</div></div>`);
+}
+const HINT={data:/\b(database|db|data|store|warehouse|ledger|records?|table)/i,payments:/\b(payment|wire|settlement|swift|iso ?20022|rtr|lynx|remit)/i,api:/\bapis?\b|\brest\b|graphql/i,
+ streaming:/\b(queue|mq|kafka|stream|event|messag)/i,ai:/\b(ai|ml|model|llm|rag|agent|scoring)\b/i,agents:/\bagent/i,reporting:/\b(report|dashboard|analytic|warehouse)/i,migration:/\b(migrat|replac|cutover|legacy)/i,
+ pii:/\b(customer|personal|pii|client|privacy)/i,ui:/\b(portal|screen|website|web app|dashboard|ui)\b/i,cards:/\b(cards?|pci)\b/i,vendor:/\b(vendor|saas|third.party|supplier)/i,mobile:/\bmobile\b/i,batch:/\bbatch\b/i,fi:/\b(bank|osfi|d-?sib)\b/i};
+function form(p){
+  const ed=!!p;p=p||{name:'',about:'',keys:[],additions:1,writer:'ollama'};const touched=new Set(ed?Object.keys(C.keys):[]);
+  M.innerHTML=`<h1>${ed?'Project settings':'New project'}</h1><form id="f">
+  <label class="f" for="nm">Name</label><input id="nm" type="text" maxlength="160" value="${esc(p.name)}" placeholder="Payment status database" required>
+  <label class="f" for="ab">What it is <span class="mut">(optional, but it sharpens the drafts)</span></label>
+  <textarea id="ab" maxlength="4000" placeholder="Holds the current status and full history of every payment. Fed by messages. Read by an API and by operations staff.">${esc(p.about)}</textarea>
+  <p class="mut sm" style="margin-top:6px">Leave out names and details your employer treats as confidential.</p>
+  <h2>What applies?</h2><div class="ticks">${Object.entries(C.keys).filter(([k])=>k!=='always').map(([k,d])=>`<label class="tick"><input type="checkbox" value="${k}" ${p.keys.includes(k)?'checked':''}><span>${esc(cap(d))}</span><span class="n">${C.counts[k]||0}</span></label>`).join('')}</div>
+  <label class="tick" style="margin-top:10px;border-top:1px solid var(--line);padding-top:14px"><input type="checkbox" id="add" ${p.additions?'checked':''}><span>Include additions <span class="mut">(questions missing from your catalogue)</span></span><span class="n" id="an"></span></label>
+  <h2>Who writes the drafts?</h2>
+  <label class="tick"><input type="radio" name="w" value="ollama" ${p.writer!=='gemini'?'checked':''}><span><b style="font-weight:600">This Mac</b> (${esc(C.local_model)}). Private and free, but slow. It runs in the background.</span></label>
+  <label class="tick"><input type="radio" name="w" value="gemini" ${p.writer==='gemini'?'checked':''} ${C.cloud?'':'disabled'}><span><b style="font-weight:600">Gemini</b> (${esc(C.cloud_model)}). Faster, with a daily limit.</span></label>
+  <div class="note" id="gw" hidden>Gemini sends the project name, the description and note passages to Google. Your own answers are never sent.</div>
+  ${ed?'<p class="mut sm" style="margin-top:14px">Changing the name or description redrafts everything. Your own answers are kept.</p>':''}
+  <div class="row" style="margin-top:26px"><button class="btn pri" id="go"></button><a class="btn" href="#/${ed?'p/'+p.id:''}">Cancel</a>${ed?'<button type="button" class="btn" id="redo">Redraft everything</button><button type="button" class="btn bad" id="del" style="margin-left:auto">Delete project</button>':''}</div></form>`;
+  const boxes=$$('.ticks input');
+  const count=()=>{const k=['always',...boxes.filter(b=>b.checked).map(b=>b.value)],s=o=>k.reduce((n,x)=>n+(o[x]||0),0),a=s(C.add_counts);
+    $('#an').textContent=a;$('#go').textContent=(ed?'Save, ':'Start with ')+(s(C.counts)+($('#add').checked?a:0))+' questions';$('#gw').hidden=!$('[value=gemini]').checked};
+  boxes.forEach(b=>b.onchange=()=>{touched.add(b.value);count()});$('#add').onchange=count;$$('[name=w]').forEach(r=>r.onchange=count);
+  const hint=()=>{const t=$('#nm').value+' '+$('#ab').value;boxes.forEach(b=>{if(!touched.has(b.value)&&HINT[b.value])b.checked=HINT[b.value].test(t)});count()};
+  if(!ed){$('#nm').oninput=$('#ab').oninput=hint;$('#nm').focus()}count();
+  $('#f').onsubmit=async e=>{e.preventDefault();$('#go').disabled=true;
+    const b={name:$('#nm').value,about:$('#ab').value,keys:boxes.filter(b=>b.checked).map(b=>b.value),additions:$('#add').checked,writer:$('[name=w]:checked').value};
+    let id=p.id;try{if(ed)await api('/api/project/'+id,'PUT',b);else id=(await api('/api/project','POST',b)).id}catch(x){$('#go').disabled=false;return fail(x)}
+    try{await api(`/api/project/${id}/run`,'POST')}catch(x){sessionStorage.setItem('pmerr',x.message)}
+    location.hash='#/p/'+id};
+  if(ed)$('#redo').onclick=async()=>{try{await api('/api/project/'+p.id+'/redraft','POST');location.hash='#/p/'+p.id}catch(x){fail(x)}};
+  if(ed)$('#del').onclick=async e=>{const b=e.target;if(!b.dataset.s){b.dataset.s=1;b.textContent='Delete for good, including your answers?';return}
+    try{await api('/api/project/'+p.id,'DELETE');location.hash='#/'}catch(x){fail(x)}};
+}
+async function openProject(id,v){
+  const d=await api('/api/project/'+id);if(v!==view)return;P=d.project;items=d.items;filt=find=sect='';
+  M.innerHTML=`<p class="sm"><a class="link" style="text-decoration:none" href="#/">All projects</a></p>
+  <h1>${esc(P.name)}</h1>${P.about?`<p class="mut" style="margin-top:6px;max-width:70ch">${esc(P.about)}</p>`:''}
+  <div class="bar" id="bar"></div><div class="leg" id="leg"></div><div id="job"></div>
+  <div class="row" style="margin-top:16px"><a class="btn" href="/api/project/${id}/export.docx">Download Word</a><a class="btn" href="/api/project/${id}/export.md">Download Markdown</a><a class="btn" href="#/edit/${id}">Settings</a></div>
+  <p class="mut sm" style="margin-top:12px;max-width:70ch">Drafts come from your general notes, not from facts about this project. Check each one before you rely on it.</p>
+  <h2>Questions</h2>
+  <div class="tools" style="margin-top:0"><input type="text" id="find" placeholder="Search questions and answers" aria-label="Search questions and answers">
+  <select id="sect" aria-label="Part of the document"><option value="">All parts</option>${Object.entries(C.sections).map(([k,t])=>`<option value="${k}">${esc(t)}</option>`).join('')}</select></div><div id="list"></div><div id="conf"></div>`;
+  $('#find').oninput=e=>{find=e.target.value.toLowerCase();list()};$('#sect').onchange=e=>{sect=e.target.value;list()};
+  head(d.tally,P.job,P.job_note);conf();list();
+  const er=sessionStorage.getItem('pmerr');if(er){sessionStorage.removeItem('pmerr');fail(new Error(er))}
+  if(running(P.job))poll(id,v);
+}
+let last='';
+function poll(id,v){clearInterval(timer);last='';timer=setInterval(async()=>{
+  let s;try{s=await api(`/api/project/${id}/progress`)}catch(e){return}if(v!==view)return;
+  const key=JSON.stringify(s.tally)+running(s.job);head(s.tally,s.job,s.note);
+  if(key!==last){last=key;let d;try{d=await api('/api/project/'+id)}catch(e){return}if(v!==view)return;P=d.project;items=d.items;if(!running(s.job)){clearInterval(timer);conf()}patch()}
+},2500)}
+function head(t,job,note){
+  if(running(job)&&$('#err'))$('#err').remove();
+  $('#bar').innerHTML=ORDER.map(k=>k==='waiting'||k==='na'?'':`<i style="width:${100*t[k]/Math.max(1,t.total-t.na)}%;background:var(--${k})"></i>`).join('');
+  $('#leg').innerHTML=`<button aria-pressed="${!filt}" data-k="">All ${t.total}</button>`+ORDER.filter(k=>t[k]).map(k=>`<button aria-pressed="${filt===k}" data-k="${k}"><i class="dot" style="background:var(--${k})"></i>${ST[k]} ${t[k]}</button>`).join('');
+  $$('#leg button').forEach(b=>b.onclick=()=>{filt=b.dataset.k;head(t,job,note);list()});
+  const on=running(job),more=!on&&(t.waiting>0);
+  $('#job').innerHTML=on||more||note?`<div class="job" role="status"><span>${esc(note||(more?t.waiting+' questions have not been run yet':''))}</span>${on?'<button class="btn" id="stop">Stop</button>':more?'<button class="btn pri" id="cont">Continue</button>':''}</div>`:'';
+  if($('#stop'))$('#stop').onclick=async e=>{e.target.disabled=true;try{await api(`/api/project/${P.id}/stop`,'POST')}catch(x){fail(x)}};
+  if($('#cont'))$('#cont').onclick=async e=>{e.target.disabled=true;try{await api(`/api/project/${P.id}/run`,'POST');head(t,'finding','Starting');poll(P.id,view)}catch(x){e.target.disabled=false;fail(x)}};
+}
+function conf(){
+  const L=P.conflicts||[];
+  $('#conf').innerHTML=(L.length?`<h2 style="margin-top:44px">Values to settle</h2><p class="mut sm" style="max-width:70ch">Your notes give more than one value for these. They may describe different systems. Open each one, read what it is about, then set one value for this project.</p>`:'')+L.map(c=>`<details class="area" style="margin-top:14px"><summary>${esc(c.topic)}<span class="n">${c.values.length} values in your notes</span></summary>
+  <table><tbody>${c.values.map(v=>`<tr><th style="white-space:nowrap;font-weight:600">${esc(v.value)}</th><td>${v.notes.map(n=>`<div style="margin-bottom:10px">${esc(n.text)}<div class="mut sm">${esc(n.title)}${n.section&&n.section!==n.title?', '+esc(n.section):''}</div></div>`).join('')}${v.count>v.notes.length?`<span class="mut sm">and ${v.count-v.notes.length} more ${v.count-v.notes.length===1?'note':'notes'}</span>`:''}</td></tr>`).join('')}</tbody></table></details>`).join('');
+}
+const cnt=L=>{const d=L.filter(i=>DONE.has(i.status)).length,f=L.filter(i=>i.status==='facts').length,o=L.length-d-f;return [d&&d+' drafted or answered',f&&f+(f===1?' needs':' need')+' your facts',o&&o+' open'].filter(Boolean).join(', ')};
+const show=i=>(!filt||i.status===filt)&&(!sect||i.section===sect)&&(!find||(i.id+' '+i.question+' '+(i.draft?i.draft.answer+' '+i.draft.requirement:'')+' '+i.mine).toLowerCase().includes(find));
+function list(){
+  const by={};items.filter(show).forEach(i=>(by[i.area]=by[i.area]||[]).push(i));
+  const ks=Object.keys(C.areas).filter(a=>by[a]),keep=new Set($$('details.area[data-a][open]').map(d=>d.dataset.a));
+  $('#list').innerHTML=ks.map(a=>`<details class="area" data-a="${a}" ${find||ks.length<4||keep.has(a)?'open':''}><summary>${esc(C.areas[a])}<span class="n">${cnt(by[a])}</span></summary>${by[a].map(q).join('')}</details>`).join('')||'<p class="mut" style="padding:24px 0">Nothing matches. Clear the search or choose All.</p>';
+  wire($('#list'));
+}
+function patch(){items.forEach(i=>{const e=document.getElementById('q-'+i.id);if(e&&!e.open){const t=document.createElement('div');t.innerHTML=q(i);e.replaceWith(t.firstChild);wire(document.getElementById('q-'+i.id).parentNode)}});
+  $$('details.area[data-a]').forEach(a=>{const L=items.filter(i=>i.area===a.dataset.a&&show(i));a.querySelector('summary .n').textContent=cnt(L)})}
+const q=i=>`<details class="q" id="q-${i.id}" data-id="${i.id}"><summary><span class="id">${i.id}<span class="st" style="color:var(--${i.status})"><i class="dot" style="background:var(--${i.status})"></i>${ST[i.status]}</span></span><span>${esc(i.question)}</span></summary><div class="body"></div></details>`;
+function body(i){
+  const d=i.draft;let h=`<p class="mut sm"><span class="k">A complete answer holds</span>${esc(i.holds)}</p>`;
+  if(d&&d.answer)h+=`<p><span class="k">${i.fact?'What to find out':'Draft'}</span>${esc(d.answer)}</p>`;
+  if(d&&d.requirement)h+=`<div class="req"><span class="k">Draft requirement</span>${esc(d.requirement)}</div>`;
+  if(d&&!d.answer)h+=`<p>${i.fact?'Your notes have no guidance on this one.':'Your notes do not answer this one.'}</p>`;
+  if(d&&d.missing)h+=`<p><span class="k">${i.fact?'Ask':'Still to confirm'}</span>${esc(d.missing)}</p>`;
+  if(d&&d.conflict)h+=`<div class="note" style="margin-bottom:10px"><span class="k">Your notes disagree</span>${esc(d.conflict)}</div>`;
+  if(d&&d.unsupported.length)h+=`<div class="note" style="margin-bottom:10px"><span class="k">Check these numbers</span>Not found in the note passages: ${esc(d.unsupported.join(', '))}</div>`;
+  if(d&&(d.example||[]).length)h+=`<div class="note" style="margin-bottom:10px"><span class="k">Numbers taken from a note</span>Confirm they apply here: ${esc(d.example.join(', '))}</div>`;
+  if(d&&d.answer&&!d.cited.length)h+=`<div class="note" style="margin-bottom:10px"><span class="k">No source cited</span>Check this draft against the notes below.</div>`;
+  i.cautions.forEach(c=>h+=`<div class="note" style="margin-bottom:10px"><span class="k">Caution on a source note</span>${esc(c)}</div>`);
+  if(i.error)h+=`<p class="err">${esc(i.error)}</p>`;
+  if(i.evidence.length)h+=`<span class="k" style="margin:12px 0 4px">${i.weak?'Closest notes (weak match)':'Notes used'}</span>`+i.evidence.map(e=>`<details class="src"><summary>[${e.n}] ${esc(e.title)} <span class="mut">${esc(e.vault)}</span></summary><blockquote>${esc(e.text)}</blockquote></details>`).join('');
+  h+=`<label class="f" style="margin-top:16px" for="t-${i.id}">Your answer</label><textarea id="t-${i.id}" placeholder="Replaces the draft in the document">${esc(i.mine)}</textarea>
+  <div class="row" style="margin-top:8px"><button class="btn pri save">Save answer</button>${d&&d.answer&&!i.fact?'<button class="btn use">Start from the draft</button>':''}${d?'<button class="btn redo">Redraft</button>':''}<button class="btn na">${i.na?'Applies after all':'Not applicable'}</button><span class="mut sm ok" role="status"></span></div>
+  <p class="mut sm" style="margin:14px 0 0">${i.related.length?'Overlaps with '+i.related.join(', ')+'. ':''}Question source: ${esc(i.sources)}</p>`;
+  return h}
+function wire(root){$$('details.q',root).forEach(e=>e.ontoggle=()=>{if(e.open)fill(e)})}
+function fill(e){
+  const i=items.find(x=>x.id===e.dataset.id),b=$('.body',e);b.innerHTML=body(i);const t=$('textarea',b),say=s=>$('.ok',b).textContent=s;
+  const put=async(x,msg)=>{try{const n=await api(`/api/project/${P.id}/item/${i.id}`,'PUT',x);items[items.findIndex(z=>z.id===i.id)]=n;
+    const st=$('.st',e);st.style.color=`var(--${n.status})`;st.innerHTML=`<i class="dot" style="background:var(--${n.status})"></i>${ST[n.status]}`;
+    const s=await api(`/api/project/${P.id}/progress`);head(s.tally,s.job,s.note);return n}catch(x){say(x.message==='Failed to fetch'?'Not saved. Cannot reach the app.':'Not saved. '+x.message)}};
+  $('.save',b).onclick=async()=>{if(await put({mine:t.value}))say('Saved')};
+  if($('.use',b))$('.use',b).onclick=()=>{t.value=[i.draft.answer.replace(/\s*\[[\d,\s]+\]/g,''),i.draft.requirement].filter(Boolean).join('\n\n');t.focus();say('Edit, then save')};
+  if($('.redo',b))$('.redo',b).onclick=async x=>{x.target.disabled=true;say('Redrafting');try{const n=await api(`/api/project/${P.id}/item/${i.id}/redraft`,'POST'),typed=t.value;items[items.findIndex(z=>z.id===i.id)]=n;
+    fill(e);$('textarea',e).value=typed;const s=$('.st',e);s.style.color=`var(--${n.status})`;s.innerHTML=`<i class="dot" style="background:var(--${n.status})"></i>${ST[n.status]}`}catch(y){x.target.disabled=false;say(y.message)}};
+  $('.na',b).onclick=async()=>{const now=items.find(x=>x.id===i.id);const n=await put({na:!now.na,mine:t.value});if(n){$('.na',b).textContent=n.na?'Applies after all':'Not applicable';say('Saved')}};
+}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>

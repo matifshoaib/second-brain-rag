@@ -9,6 +9,8 @@
 
 ---
 
+> **December 2026:** this book covers the first system. The Drill and the Project tab came later. See [docs/GUIDE.md](docs/GUIDE.md) for how to use everything today, and [docs/CHANGELOG.md](docs/CHANGELOG.md) for what changed.
+
 ## How to read this document
 
 This is intentionally long because the *journey* is the artifact, not just the result. Every dead end is preserved honestly; every "this didn't work" is documented. Skip by purpose:

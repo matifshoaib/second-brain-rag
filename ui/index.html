@@ -403,12 +403,18 @@ body.printing-one .arow.print-target{display:flex}
   <div class="top">
     <div class="orb"></div>
     <div class="brand">Second Brain<span class="sub" id="brand-stats">loading...</span></div>
+    <!-- Ask / Project switch. Remove this style and nav to switch it off. -->
+    <style>@media(max-width:760px){.top{flex-wrap:wrap}.top nav{margin-left:auto}.top .status{margin-left:0;flex-wrap:wrap}.top .status select{max-width:44vw}}</style>
+    <nav aria-label="Mode" style="display:flex;flex:none;background:var(--chip);border-radius:9px;padding:3px;font-size:14px;font-weight:500">
+      <a href="/" aria-current="page" style="padding:5px 14px;border-radius:7px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 1px 3px rgba(20,20,40,.14)">Ask</a>
+      <a href="/project" style="padding:5px 14px;border-radius:7px;color:#6c6c77;text-decoration:none">Project</a>
+    </nav>
     <div class="status">
       <select class="vaultsel" id="vault"><option value="">All vaults</option></select>
       <select class="vaultsel" id="provtoggle" title="Generation provider for this query">
         <option value="">default (.env)</option>
         <option value="ollama">local (ollama) — unlimited</option>
-        <option value="gemini">gemini 3.5 flash — daily-capped</option>
+        <option value="gemini">gemini 3.6 flash — daily-capped</option>
       </select>
       <span class="live"></span><span id="prov">local · grounded</span>
     </div>

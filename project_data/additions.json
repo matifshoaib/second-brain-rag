@@ -1,0 +1,110 @@
+{
+  "about": "Extra questions and note cautions that are NOT part of the question catalogue. Switch them off per project with the 'Include additions' tick.",
+  "questions": [
+    {
+      "id": "ADD-01",
+      "question": "How are money amounts stored and rounded, and how many decimals does each currency need?",
+      "applies": "payments",
+      "feeds": "data-model",
+      "holds": "Amount type and precision, currency held with every amount, decimals per currency (0, 2 or 3), and the rounding rule",
+      "sources": "Gap found when the catalogue was reviewed"
+    },
+    {
+      "id": "ADD-02",
+      "question": "What statuses can each key record have, which changes between them are allowed, and what happens to a change that is not allowed?",
+      "applies": "data",
+      "feeds": "data-model",
+      "holds": "A status list, a table of allowed changes with the trigger for each, final statuses, and the handling of an invalid or late change",
+      "sources": "Gap found when the catalogue was reviewed"
+    },
+    {
+      "id": "ADD-03",
+      "question": "How is a legal hold placed on records, and how does it stop normal deletion?",
+      "applies": "data",
+      "feeds": "data-governance",
+      "holds": "Who can place and lift a hold, which records it covers, how deletion jobs respect it, and the evidence kept",
+      "sources": "Gap found when the catalogue was reviewed"
+    },
+    {
+      "id": "ADD-04",
+      "question": "When a change must be saved in the database and also sent as a message, how are the two kept in step if one of them fails?",
+      "applies": "data",
+      "feeds": "architecture",
+      "holds": "The chosen pattern (for example a transactional outbox), the failure cases it covers, and the reconciliation check",
+      "sources": "Gap found when the catalogue was reviewed"
+    },
+    {
+      "id": "ADD-05",
+      "question": "How are reports and ad hoc queries kept from slowing live processing?",
+      "applies": "data",
+      "feeds": "architecture",
+      "holds": "Where reports run (replica, warehouse or live), limits on heavy queries, and how fresh the reporting copy is",
+      "sources": "Gap found when the catalogue was reviewed"
+    },
+    {
+      "id": "ADD-06",
+      "question": "Will this system run inside a federally regulated financial institution, or supply one?",
+      "applies": "always",
+      "feeds": "compliance-map",
+      "holds": "Yes or no with the reason. If yes, tick 'fi' in the project settings so the regulated questions are asked",
+      "sources": "CMP-06 only appears once 'fi' is ticked"
+    },
+    {
+      "id": "ADD-07",
+      "question": "How will this system itself be retired one day, and what happens to its data?",
+      "applies": "always",
+      "feeds": "transition-plan",
+      "holds": "Retirement trigger, data archive or disposal, consumers to notify, and contracts to end",
+      "sources": "TRN-07 only appears for migrations"
+    }
+  ],
+  "cautions": [
+    {
+      "when": "FINTRAC[^\\n]{0,120}\\b(7|seven)[- ]years?|\\b(7|seven)[- ]years?[^\\n]{0,80}FINTRAC",
+      "text": "A note says FINTRAC requires 7 years. The FINTRAC minimum is five years. Seven years can still be your own policy, but do not cite FINTRAC for it."
+    },
+    {
+      "when": "E-21[^\\n]{0,120}\\b\\d+(\\.\\d+)?[- ]?(hours?|h|minutes?|min)\\b|\\b\\d+(\\.\\d+)?[- ]?(hours?|h|minutes?|min)\\b[^\\n]{0,60}E-21",
+      "text": "A note ties a number of hours or minutes to OSFI E-21. E-21 sets no recovery times. The institution sets its own tolerance for disruption."
+    },
+    {
+      "when": "B-10[^\\n]{0,60}Operational Risk|B-10[^\\n]{0,120}\\b(7|seven)[- ]years?",
+      "text": "A note describes OSFI B-10 as operational risk or uses it for a retention period. B-10 is the third-party risk guideline."
+    },
+    {
+      "when": "B-13[^\\n]{0,120}\\b\\d+(\\.\\d+)?[- ]?(hours?|h|minutes?|min)\\b|\\b\\d+(\\.\\d+)?[- ]?(hours?|h|minutes?|min)\\b[^\\n]{0,60}B-13",
+      "text": "A note ties a number of hours or minutes to OSFI B-13. B-13 sets no recovery times or other time limits. The institution defines its own. The 24-hour incident report comes from OSFI's separate incident reporting advisory."
+    }
+  ],
+  "related": [
+    [
+      "CHG-01",
+      "SCP-06"
+    ],
+    [
+      "PQC-01",
+      "CRY-01"
+    ],
+    [
+      "PQC-02",
+      "CRY-05"
+    ],
+    [
+      "PQC-07",
+      "CRY-04"
+    ],
+    [
+      "PAY-02",
+      "RES-01"
+    ],
+    [
+      "MSG-02",
+      "INT-04"
+    ],
+    [
+      "MSG-03",
+      "INT-02"
+    ]
+  ],
+  "corrected": "minimum(?: of| is)? 5|minimum (?:is )?five|\\b5[- ]years?\\b|five years|5 for FINTRAC|by policy|policy choice|sets no (?:figure|hours|time|period|retention)|FMIs|SOAR|B-13 (?:compliance|evidence|documentation|network|\\+)|OSFI B-13 \\+"
+}

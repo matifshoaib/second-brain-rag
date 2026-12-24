@@ -20,3 +20,9 @@ Update Second Brain.command
 
 # local name-redaction rules (contain the names they remove)
 redact.py
+
+# Project tab: saved projects, answers and note backups (personal, local only)
+projects/
+
+# leftovers from file syncing
+.fuse_hidden*

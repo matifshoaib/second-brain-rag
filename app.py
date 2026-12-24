@@ -25,6 +25,13 @@ from research import research_gaps
 
 app = FastAPI(title="Second Brain")
 
+# Project tab (separate page and database). Remove these lines to switch it off.
+try:
+    from project_mode import router as project_router
+    app.include_router(project_router)
+except Exception as _e:
+    print(f"[project] Project tab is off: {_e}")
+
 UI_DIR = Path(__file__).parent / "ui"
 
 
